@@ -1,0 +1,29 @@
+version: 1
+model:
+  base_url: http://YOUR_MODEL_HOST:8000/v1
+  name: YOUR_DEPLOYED_VISION_MODEL
+  api_key_env: DEEPSEEK_API_KEY
+  context_tokens: 1000000
+  output_tokens: 8192
+  timeout: 300
+  max_images: 0
+  max_payload_mb: 64
+  image_token_estimate: 32768
+runtime:
+  data_dir: ./jobs
+  output_dir: ./reports
+  max_upload_mb: 200
+  max_unpack_mb: 1000
+  max_archive_entries: 5000
+  prompts_dir: ./prompts
+
+# 正式报告模板和PCB文字版本库每次重新读取；二者都不读取模板图片。
+templates:
+  report: ./templates/通用检验报告模板.xlsx
+  # 只需PCB板、版本信息；可按产品分工作表，不需要历史照片。
+  pcb_reference: ./templates/PCB版本信息库.xlsx
+
+workflow:
+  # 可选：预先固定的基线文件。相对路径以本配置目录为准。
+  # 有此配置时，每次只需当前资料和实物照片两个文件。
+  baseline_file: null

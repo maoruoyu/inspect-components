@@ -1,0 +1,13 @@
+interface:
+  display_name: 元器件核验
+  short_description: "读取元器件清单与PCB文字版本，限时核验并按原格式导出报告"
+  default_prompt: "使用 $inspect-components 在后台静默冻结照片顺序，不展示文件列表；按image_id与SHA256逐图首读并立即写回，片式电阻和片式电容允许共用同图，其他清晰错配才复查，按原照片列和备注列宽导出正式报告。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

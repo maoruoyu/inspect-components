@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 运行产物：配置、任务、导出报告、证据
+config.yml
+config.yaml
+jobs/
+reports/
+_task/
+*_核验结果/
+evidence.json
+evidence.template.json
+photo_order.snapshot.json
+summary.json
+audit*.json
+
+# 本地模板与临时文件
+templates/
+*.tmp
+~$*
+*.log
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
