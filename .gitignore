@@ -30,6 +30,9 @@ templates/
 ~$*
 *.log
 
+# 打包产物（用 lmarena/build_bundle.py 重新生成）
+lmarena/dist/
+
 # 编辑器 / 系统
 .vscode/
 .idea/

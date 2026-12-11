@@ -86,6 +86,18 @@ python scripts/inspect.py run --home <工作目录> --reference <当前资料> -
 
 退出码约定：`0` 未发现未决项，`2` 已出结果但仍待复核，`1` 错误，`130` 中断。
 
+## 在无文件访问能力的宿主里使用（LMArena 等）
+
+LMArena 这类评测界面没有文件系统、不能执行代码，也就无法「打开文件夹」。做法是把 skill 文件夹打包成它能接收的上下文：
+
+```powershell
+python lmarena/build_bundle.py --root . --out lmarena/dist --mode lite --pages
+```
+
+产物：`bundle-core/lite/full.txt`（3.6k / 12.8k / 86.6k token 三档）、按文件边界切好的 6 个粘贴片段、17 页逐页 PNG、文件清单与哈希 manifest。步骤、校验方法与任务模板见 [lmarena/README.md](lmarena/README.md)。
+
+代价是确定性部分失效：照片顺序快照、SHA256 证据与 xlsx 导出只能在本地执行，LMArena 侧只能产出文字结论与 CSV。
+
 ## 关键约束（详见 SKILL.md）
 
 - 照片顺序不可靠（非视图索引、非显式清单、非压缩包条目顺序）时**停止**，不生成报告。
